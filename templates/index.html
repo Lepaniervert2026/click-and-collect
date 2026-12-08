@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Catalogue{% endblock %}
+{% block content %}
+<h1 class="mb-4">{{ store_name }}</h1>
+<p class="lead">Commandez vos fruits, légumes, épicerie, fromages et yaourts en ligne et venez les récupérer au magasin.</p>
+
+{% if promos %}
+<h2 class="mt-4 text-warning">🔥 Promotions</h2>
+<div class="row">
+    {% for p in promos %}
+    <div class="col-md-4 col-lg-3 mb-3">
+        <div class="card product-card promo h-100">
+            <div class="card-body">
+                <span class="badge badge-promo">PROMO</span>
+                <h5 class="card-title">{{ p.name }}</h5>
+                <p class="card-text">{{ p.description or '' }}</p>
+                <p>
+                    <del class="text-muted">{{ "%.2f"|format(p.price) }}€ / {{ p.unit }}</del><br>
+                    <strong class="text-danger">{{ "%.2f"|format(p.promo_price) }}€ / {{ p.unit }}</strong>
+                </p>
+                <p class="small text-muted">Stock: {{ p.stock }} {{ p.unit }}</p>
+                {% if session.user_id %}
+                <form method="post" action="{{ url_for('add_to_cart') }}" class="d-flex">
+                    <input type="hidden" name="product_id" value="{{ p.id }}">
+                    <input type="number" name="quantity" value="1" min="0.1" step="0.1" class="form-control form-control-sm me-2" style="width:80px">
+                    <button class="btn btn-success btn-sm">Ajouter</button>
+                </form>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-sm">Connectez-vous pour commander</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<h2 class="mt-5">Tous les produits</h2>
+<div class="row">
+    {% for p in products %}
+    <div class="col-md-4 col-lg-3 mb-3">
+        <div class="card product-card h-100">
+            <div class="card-body">
+                {% if p.promo_price and p.promo_price < p.price %}
+                <span class="badge badge-promo">PROMO</span>
+                {% endif %}
+                <h5 class="card-title">{{ p.name }}</h5>
+                <p class="small text-muted">{{ p.cat_name }}</p>
+                <p class="card-text">{{ p.description or '' }}</p>
+                <p>
+                    {% if p.promo_price and p.promo_price < p.price %}
+                        <del>{{ "%.2f"|format(p.price) }}€</del> <strong class="text-danger">{{ "%.2f"|format(p.promo_price) }}€</strong>
+                    {% else %}
+                        <strong>{{ "%.2f"|format(p.price) }}€</strong>
+                    {% endif %}
+                     / {{ p.unit }}
+                    {% if p.price_2kg and p.unit == 'kg' %}
+                        <br><small class="text-success">Promo 2kg : {{ "%.2f"|format(p.price_2kg) }}€/kg</small>
+                    {% endif %}
+                </p>
+                {% if suggestions and p.id in suggestions %}
+                <div class="mt-2 small">
+                    <strong>Se marie bien avec :</strong>
+                    {% for s in suggestions[p.id] %}
+                    <span class="badge bg-info">{{ s.name }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+                {% if session.user_id %}
+                <form method="post" action="{{ url_for('add_to_cart') }}" class="d-flex">
+                    <input type="hidden" name="product_id" value="{{ p.id }}">
+                    <input type="number" name="quantity" value="1" min="0.1" step="0.1" class="form-control form-control-sm me-2" style="width:80px">
+                    <button class="btn btn-success btn-sm">Ajouter</button>
+                </form>
+                {% else %}
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-sm">Se connecter</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

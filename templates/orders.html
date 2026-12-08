@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Mes commandes{% endblock %}
+{% block content %}
+<h2>Mes commandes</h2>
+{% for o in orders %}
+<div class="card mb-3">
+    <div class="card-header">
+        Commande #{{ o.id }} - {{ o.status|replace('_', ' ')|title }}
+        <small class="float-end">{{ o.created_at }}</small>
+    </div>
+    <div class="card-body">
+        <p><strong>Retrait :</strong> {{ o.pickup_date }} à {{ o.pickup_slot }}</p>
+        <p><strong>Total :</strong> {{ "%.2f"|format(o.total) }}€</p>
+        {% if o.notes %}<p><strong>Notes :</strong> {{ o.notes }}</p>{% endif %}
+        <ul>
+            {% for it in order_details[o.id] %}
+            <li>{{ it.quantity }} {{ it.unit }} {{ it.name }} - {{ "%.2f"|format(it.price * it.quantity) }}€</li>
+            {% endfor %}
+        </ul>
+        {% if o.status in ('en_attente', 'en_preparation') %}
+        <a href="{{ url_for('modify_order', order_id=o.id) }}" class="btn btn-warning btn-sm">Modifier / Annuler</a>
+        {% endif %}
+        {% if o.status == 'pret' %}
+        <div class="alert alert-success">Votre commande est prête ! Venez la récupérer.</div>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<p>Aucune commande pour le moment.</p>
+{% endfor %}
+{% endblock %}
+{% block extra_js %}
+<script>
+// Simple poll for ready status (demo)
+setInterval(() => {
+    // In production use WebSockets or push
+}, 30000);
+</script>
+{% endblock %}

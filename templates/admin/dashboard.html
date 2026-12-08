@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Administration{% endblock %}
+{% block content %}
+<h1>Tableau de bord Admin</h1>
+<div class="row">
+    <div class="col-md-4"><div class="card text-white bg-warning mb-3"><div class="card-body"><h5>Commandes en cours</h5><p class="display-6">{{ pending }}</p></div></div></div>
+    <div class="col-md-4"><div class="card text-white bg-success mb-3"><div class="card-body"><h5>Prêtes</h5><p class="display-6">{{ ready }}</p></div></div></div>
+    <div class="col-md-4"><div class="card text-white bg-info mb-3"><div class="card-body"><h5>Aujourd'hui</h5><p class="display-6">{{ today_orders }}</p></div></div></div>
+</div>
+<div class="mt-4">
+    <a href="{{ url_for('admin_products') }}" class="btn btn-primary">Gérer les produits & stocks</a>
+    <a href="{{ url_for('admin_orders') }}" class="btn btn-success">Gérer les commandes</a>
+    <a href="{{ url_for('admin_settings') }}" class="btn btn-secondary">Horaires & jours de retrait</a>
+    <a href="{{ url_for('admin_import') }}" class="btn btn-warning">Importer Excel produits</a>
+    <a href="{{ url_for('admin_export_clients') }}" class="btn btn-info">Exporter clients (Excel)</a>
+</div>
+{% if low_stock %}
+<h3 class="mt-4">Stock bas</h3>
+<ul>
+{% for p in low_stock %}
+<li>{{ p.name }} : {{ p.stock }} {{ p.unit }}</li>
+{% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

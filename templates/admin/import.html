@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Import Excel{% endblock %}
+{% block content %}
+<h2>Import massif de produits (Excel)</h2>
+<p>Préparez un fichier .xlsx avec les colonnes suivantes (flexible) :</p>
+<ul>
+    <li><strong>Nom</strong> (obligatoire)</li>
+    <li><strong>Prix_unitaire</strong> ou Prix</li>
+    <li><strong>Prix_kg</strong> (prix au kilo si produit au poids)</li>
+    <li><strong>Prix_2kg</strong> (prix promo dès 2 kg)</li>
+    <li><strong>Prix_promo</strong></li>
+    <li><strong>Stock</strong> ou Quantite ou Poids</li>
+    <li><strong>Unite</strong> (kg, pièce, bouteille, pack…)</li>
+    <li><strong>Categorie</strong></li>
+</ul>
+<p>Exemple de ligne : Pommes Golden | 2.50 | 1.70 | 1.50 | | 50 | kg | Fruits</p>
+
+<form method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <input type="file" name="file" accept=".xlsx" class="form-control" required>
+    </div>
+    <button class="btn btn-success">Importer / Mettre à jour</button>
+</form>
+<p class="mt-3"><a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Retour</a></p>
+{% endblock %}

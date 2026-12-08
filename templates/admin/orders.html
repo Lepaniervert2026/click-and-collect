@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Commandes Admin{% endblock %}
+{% block content %}
+<h2>Gestion des commandes</h2>
+{% for o in orders %}
+<div class="card mb-3">
+    <div class="card-header">
+        #{{ o.id }} - {{ o.name }} ({{ o.phone }} / {{ o.email }})
+        <span class="badge bg-{{ 'success' if o.status=='pret' else 'warning' if o.status=='en_attente' else 'secondary' }}">{{ o.status }}</span>
+    </div>
+    <div class="card-body">
+        <p>Retrait : {{ o.pickup_date }} {{ o.pickup_slot }} | Total : {{ "%.2f"|format(o.total) }}€</p>
+        {% if o.notes %}<p>Notes : {{ o.notes }}</p>{% endif %}
+        <ul>
+        {% for it in details[o.id] %}
+            <li>{{ it.quantity }} {{ it.unit }} {{ it.name }}</li>
+        {% endfor %}
+        </ul>
+        <form method="post" action="{{ url_for('admin_order_status', order_id=o.id) }}" class="d-inline">
+            <select name="status" class="form-select d-inline-block w-auto">
+                <option value="en_attente" {% if o.status=='en_attente' %}selected{% endif %}>En attente</option>
+                <option value="en_preparation" {% if o.status=='en_preparation' %}selected{% endif %}>En préparation</option>
+                <option value="pret" {% if o.status=='pret' %}selected{% endif %}>Prêt (notifier client)</option>
+                <option value="retire" {% if o.status=='retire' %}selected{% endif %}>Retiré</option>
+                <option value="annulee" {% if o.status=='annulee' %}selected{% endif %}>Annulée</option>
+            </select>
+            <button class="btn btn-sm btn-primary">Changer statut</button>
+        </form>
+    </div>
+</div>
+{% endfor %}
+<a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary">Retour</a>
+{% endblock %}
