@@ -205,7 +205,7 @@ def index():
             suggestions[p['id']] = sugs
     conn.close()
     store_info = {
-        'name': get_setting('store_name'),
+        'name': get_setting('click & collect'),
         'address': get_setting('store_address'),
         'phone': get_setting('store_phone'),
         'hours': get_setting('store_hours')
