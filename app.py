@@ -7,6 +7,15 @@ from werkzeug.security import generate_password_hash, check_password_hash
 from openpyxl import Workbook, load_workbook
 from io import BytesIO
 
+def get_setting(key, default=""):
+   settings = {
+       "store_name": "Click & collect",
+       "store_address": "123 rue exeplmple",
+       "store_phone": "01 23 24 22 22",
+       "store_email": "contact@panievert@gmail.clom"
+   }
+    return settings.get(key, default)
+
 app = Flask(__name__)
 app.secret_key = os.environ.get('SECRET_KEY', 'dev-secret-key-change-me-in-production-2026')
 DATABASE = os.path.join(os.path.dirname(__file__), 'clickcollect.db')
